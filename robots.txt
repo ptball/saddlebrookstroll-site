@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.brighthavenhome.org/sitemap.xml
+Sitemap: https://www.saddlebrookstroll.org/sitemap.xml
