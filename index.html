@@ -417,33 +417,25 @@
     </section>
 
     <section id="join" class="sage-section">
-      <div class="wrap">
-        <div class="section-intro">
-          <div class="eyebrow">Request an invitation</div>
-          <h2>Interested in walking with us?</h2>
-          <p>Send a request below. Please share only the information needed to get in touch.</p>
-        </div>
-
-        <!-- Replace the action with your form provider's endpoint before publishing. -->
-        <form action="[YOUR_FORM_ENDPOINT]" method="post">
-          <label for="name">Name
-            <input id="name" name="name" autocomplete="name" required>
-          </label>
-          <label for="email">Email
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </label>
-          <label for="note">Optional note
-            <textarea id="note" name="note" rows="4"
-              placeholder="For example, how you heard about the walk"></textarea>
-          </label>
-          <button class="button" type="submit">Send invitation request</button>
-          <p class="small">
-            Requests are reviewed by a group organizer. Don’t include sensitive
-            personal information in this form.
-          </p>
-        </form>
+    <div class="wrap">
+      <div class="section-intro">
+        <div class="eyebrow">Request an invitation</div>
+        <h2>Interested in walking with us?</h2>
+        <p>Complete the form below to request an invitation.</p>
       </div>
-    </section>
+
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLScD_V3mdjcAx7Scb5JVtSoLfL07awi9H4clq-wkgUTv98LQQw/viewform?embedded=true"
+        width="100%"
+        height="900"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="Saddlebrook Stroll invitation request form">
+        Loading…
+      </iframe>
+    </div>
+  </section>
   </main>
 
   <footer>
@@ -459,7 +451,27 @@
   </footer>
 
   <script>
+    function initAddressAutocomplete() {
+      const addressInput = document.getElementById("address");
+
+      const autocomplete = new google.maps.places.Autocomplete(addressInput, {
+        fields: ["formatted_address"],
+        // Optional: restrict suggestions to a country, e.g. "us".
+        // componentRestrictions: { country: "us" }
+      });
+
+      autocomplete.addListener("place_changed", () => {
+        const place = autocomplete.getPlace();
+        if (place.formatted_address) {
+          addressInput.value = place.formatted_address;
+        }
+      });
+    }
+
     document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_RESTRICTED_API_KEY&libraries=places&callback=initAddressAutocomplete">
   </script>
 </body>
 </html>
