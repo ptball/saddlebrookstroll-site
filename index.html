@@ -271,6 +271,26 @@
       height: 1200px;
       border: 0;
     }
+
+    .impact-section {
+      background: #f0d99f;
+    }
+
+
+    .impact-card {
+      text-align: center;
+    }
+
+    .impact-value {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.3rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
   </style>
 </head>
 
@@ -282,7 +302,8 @@
       <a class="brand" href="#top">Saddlebrook Stroll</a>
       <nav aria-label="Main navigation">
         <a href="#about">About</a>
-        <a href="#schedule">The walk</a>
+        <a href="#schedule">The Walk</a>
+        <a href="#impact">Impact</a>
         <a href="#giving">Giving</a>
         <a href="#faq">FAQ</a>
         <a class="button" href="#join">Request an invite</a>
@@ -367,6 +388,43 @@
       </div>
     </section>
 
+    <section id="impact" class="impact-section">
+      <div class="wrap">
+        <div class="section-intro">
+          <div class="eyebrow">Our shared impact</div>
+          <h2>Small steps add up.</h2>
+          <p>
+            Every walk helps neighbors connect and gives us a chance to support
+            a cause together.
+          </p>
+        </div>
+
+        <div class="cards impact-cards">
+          <article class="card impact-card">
+            <span class="impact-value">10</span>
+            <h3>Miles walked</h3>
+            <p>Neighbor-powered miles enjoyed together.</p>
+          </article>
+
+          <article class="card impact-card">
+            <span class="impact-value">3</span>
+            <h3>Members joined</h3>
+            <p>Neighbors finding community, one walk at a time.</p>
+          </article>
+
+          <article class="card impact-card">
+            <span class="impact-value">$543</span>
+            <h3>Raised for AncoraTN</h3>
+            <p>Donations supporting AncoraTN’s work.</p>
+          </article>
+        </div>
+
+        <p class="small">
+          Updated December 17, 2026. Donation total reflects contributions confirmed for AncoraTN.
+        </p>
+      </div>
+    </section>
+
     <section class="white-section">
       <div class="wrap">
         <div class="section-intro">
@@ -397,25 +455,31 @@
       <div class="wrap">
         <div class="donate">
           <div>
-            <div class="eyebrow" style="color:#e7c77f">Optional annual giving</div>
-            <h2>Give what you can, if you’d like.</h2>
+            <div class="eyebrow" style="color:#e7c77f">Optional giving</div>
+            <h2>Support AncoraTN, if you’d like.</h2>
             <p>
-              There is no required fee to join. Once a year, members may
-              contribute any amount toward a donation to <strong>various nonprofits</strong>.
+              There is no fee to join Saddlebrook Stroll. If you choose to give,
+              your donation goes directly to AncoraTN, which supports survivor
+              healing and works to prevent human trafficking in Tennessee.
             </p>
-            <a class="button" href="[DONATION_LINK]">Learn about the annual donation</a>
+            <a class="button"
+              href="https://ancoratn.app.neoncrm.com/forms/39"
+              target="_blank"
+              rel="noopener">
+              Donate to AncoraTN
+            </a>
           </div>
           <div class="donate-note">
-            <strong>We’ll share a clear summary</strong>
+            <strong>Why AncoraTN?</strong>
             <p>
-              Before collecting contributions, we’ll explain how they’ll be
-              collected, when they’ll be donated, and how members can see the
-              total and donation confirmation.
+              AncoraTN provides comprehensive aftercare for trafficking survivors
+              and works on prevention, advocacy, and community education.
             </p>
           </div>
         </div>
       </div>
     </section>
+
 
     <section id="faq" class="white-section">
       <div class="wrap">
