@@ -401,19 +401,19 @@
 
         <div class="cards impact-cards">
           <article class="card impact-card">
-            <span class="impact-value">10</span>
+            <span class="impact-value" data-count="10.5" data-decimals="1">10.5</span>
             <h3>Miles walked</h3>
             <p>Neighbor-powered miles enjoyed together.</p>
           </article>
 
           <article class="card impact-card">
-            <span class="impact-value">3</span>
+            <span class="impact-value" data-count="3" data-suffix="">3</span>
             <h3>Members joined</h3>
             <p>Neighbors finding community, one walk at a time.</p>
           </article>
 
           <article class="card impact-card">
-            <span class="impact-value">$543</span>
+            <span class="impact-value" data-count="543" data-prefix="$">$543</span>
             <h3>Raised for AncoraTN</h3>
             <p>Donations supporting AncoraTN’s work.</p>
           </article>
@@ -562,5 +562,65 @@
   <script async
     src="https://maps.googleapis.com/maps/api/js?key=YOUR_RESTRICTED_API_KEY&libraries=places&callback=initAddressAutocomplete">
   </script>
+
+  <script>
+    const impactNumbers = document.querySelectorAll(".impact-value[data-count]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function formatCount(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function showCount(element, value) {
+      const decimals = Number(element.dataset.decimals || 0);
+      const prefix = element.dataset.prefix || "";
+      const suffix = element.dataset.suffix || "";
+      element.textContent = prefix + formatCount(value, decimals) + suffix;
+    }
+
+    function animateCount(element) {
+      const target = Number(element.dataset.count);
+      const decimals = Number(element.dataset.decimals || 0);
+
+      if (!Number.isFinite(target)) return;
+
+      if (reducedMotion) {
+        showCount(element, target);
+        return;
+      }
+
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function frame(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        showCount(element, target * eased);
+
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          showCount(element, target);
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    const impactObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    impactNumbers.forEach((number) => impactObserver.observe(number));
+  </script>
+
 </body>
 </html>
